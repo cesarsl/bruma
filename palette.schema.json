@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cesarsl/bruma/palette.schema.json",
+  "title": "Bruma Palette",
+  "description": "Language-neutral Bruma palette source with dark and light variants.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "name",
+    "description",
+    "appearance",
+    "version",
+    "ansi",
+    "ui",
+    "semantic",
+    "wcag",
+    "light"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "appearance": {
+      "const": "dark"
+    },
+    "version": {
+      "type": "string"
+    },
+    "ansi": {
+      "$ref": "#/$defs/ansi"
+    },
+    "ui": {
+      "$ref": "#/$defs/ui"
+    },
+    "semantic": {
+      "$ref": "#/$defs/semantic"
+    },
+    "wcag": {
+      "$ref": "#/$defs/wcag"
+    },
+    "light": {
+      "$ref": "#/$defs/lightVariant"
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "ansi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "black",
+        "red",
+        "green",
+        "yellow",
+        "blue",
+        "magenta",
+        "cyan",
+        "white",
+        "brightBlack",
+        "brightRed",
+        "brightGreen",
+        "brightYellow",
+        "brightBlue",
+        "brightMagenta",
+        "brightCyan",
+        "brightWhite"
+      ],
+      "properties": {
+        "black": { "$ref": "#/$defs/hexColor" },
+        "red": { "$ref": "#/$defs/hexColor" },
+        "green": { "$ref": "#/$defs/hexColor" },
+        "yellow": { "$ref": "#/$defs/hexColor" },
+        "blue": { "$ref": "#/$defs/hexColor" },
+        "magenta": { "$ref": "#/$defs/hexColor" },
+        "cyan": { "$ref": "#/$defs/hexColor" },
+        "white": { "$ref": "#/$defs/hexColor" },
+        "brightBlack": { "$ref": "#/$defs/hexColor" },
+        "brightRed": { "$ref": "#/$defs/hexColor" },
+        "brightGreen": { "$ref": "#/$defs/hexColor" },
+        "brightYellow": { "$ref": "#/$defs/hexColor" },
+        "brightBlue": { "$ref": "#/$defs/hexColor" },
+        "brightMagenta": { "$ref": "#/$defs/hexColor" },
+        "brightCyan": { "$ref": "#/$defs/hexColor" },
+        "brightWhite": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["background", "foreground", "cursor", "selection"],
+      "properties": {
+        "background": { "$ref": "#/$defs/hexColor" },
+        "foreground": { "$ref": "#/$defs/hexColor" },
+        "cursor": { "$ref": "#/$defs/hexColor" },
+        "selection": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error",
+        "warning",
+        "success",
+        "info",
+        "keyword",
+        "type",
+        "muted",
+        "border",
+        "accent",
+        "accentAlt"
+      ],
+      "properties": {
+        "error": { "$ref": "#/$defs/hexColor" },
+        "warning": { "$ref": "#/$defs/hexColor" },
+        "success": { "$ref": "#/$defs/hexColor" },
+        "info": { "$ref": "#/$defs/hexColor" },
+        "keyword": { "$ref": "#/$defs/hexColor" },
+        "type": { "$ref": "#/$defs/hexColor" },
+        "muted": { "$ref": "#/$defs/hexColor" },
+        "border": { "$ref": "#/$defs/hexColor" },
+        "accent": { "$ref": "#/$defs/hexColor" },
+        "accentAlt": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "wcag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minContrastTextAnsiOnBg",
+        "minContrastBrightTextAnsiOnBg",
+        "foregroundOnBackground",
+        "selectionOnBackground",
+        "foregroundOnSelection",
+        "notes"
+      ],
+      "properties": {
+        "minContrastTextAnsiOnBg": { "type": "number" },
+        "minContrastBrightTextAnsiOnBg": { "type": "number" },
+        "foregroundOnBackground": { "type": "number" },
+        "selectionOnBackground": { "type": "number" },
+        "foregroundOnSelection": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    },
+    "lightVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "appearance",
+        "derivation",
+        "ansi",
+        "ui",
+        "semantic",
+        "wcag"
+      ],
+      "properties": {
+        "description": { "type": "string" },
+        "appearance": { "const": "light" },
+        "derivation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "notes"],
+          "properties": {
+            "method": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "ansi": { "$ref": "#/$defs/ansi" },
+        "ui": { "$ref": "#/$defs/ui" },
+        "semantic": { "$ref": "#/$defs/semantic" },
+        "wcag": { "$ref": "#/$defs/wcag" }
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "./palette.schema.json",
+  "name": "Bruma",
+  "description": "A muted, warm color scheme for terminals and editors.",
+  "appearance": "dark",
+  "version": "0.1.0",
+
+  "ansi": {
+    "black":         "#1c1c1c",
+    "red":           "#EC8281",
+    "green":         "#B5BD68",
+    "yellow":        "#F0C674",
+    "blue":          "#84A5C1",
+    "magenta":       "#B597BE",
+    "cyan":          "#7BAEA7",
+    "white":         "#94A3A5",
+
+    "brightBlack":   "#363636",
+    "brightRed":     "#FF9998",
+    "brightGreen":   "#CED681",
+    "brightYellow":  "#FFD788",
+    "brightBlue":    "#A0C0DA",
+    "brightMagenta": "#D0B6D8",
+    "brightCyan":    "#97C8C1",
+    "brightWhite":   "#E1E1E1"
+  },
+
+  "ui": {
+    "background": "#141414",
+    "foreground": "#E1E1E1",
+    "cursor":     "#E1E1E1",
+    "selection":  "#5b6273"
+  },
+
+  "semantic": {
+    "error":     "#EC8281",
+    "warning":   "#F0C674",
+    "success":   "#B5BD68",
+    "info":      "#84A5C1",
+    "keyword":   "#B597BE",
+    "type":      "#7BAEA7",
+    "muted":     "#94A3A5",
+    "border":    "#363636",
+    "accent":    "#84A5C1",
+    "accentAlt": "#7BAEA7"
+  },
+
+  "wcag": {
+    "minContrastTextAnsiOnBg": 7.05,
+    "minContrastBrightTextAnsiOnBg": 9.00,
+    "foregroundOnBackground": 14.09,
+    "selectionOnBackground": 3.02,
+    "foregroundOnSelection": 4.67,
+    "notes": "Dark variant: visible normal ANSI text colors (1-7, excluding separator black) and visible bright ANSI text colors (9-15, excluding separator brightBlack) pass WCAG AAA (≥7:1) on the background. Selection background passes WCAG AA UI separation (≥3:1), and forced selection foreground reads at AA normal (≥4.5:1)."
+  },
+
+  "light": {
+    "description": "A light variant derived from the dark palette via OKLCH lightness inversion.",
+    "appearance": "light",
+
+    "derivation": {
+      "method": "OKLCH lightness inversion from the dark variant",
+      "notes": "The light variant preserves the dark variant's hue and chroma where possible. Green and brightGreen are deliberately hue-shifted from 113° to 135° so green reads as sage instead of collapsing into yellow/olive on a light background."
+    },
+
+    "ansi": {
+      "black":         "#B5B5B5",
+      "red":           "#B55052",
+      "green":         "#517B37",
+      "yellow":        "#95670F",
+      "blue":          "#54738E",
+      "magenta":       "#83668B",
+      "cyan":          "#477872",
+      "white":         "#647274",
+
+      "brightBlack":   "#8C8C8C",
+      "brightRed":     "#8F3438",
+      "brightGreen":   "#345D18",
+      "brightYellow":  "#704C00",
+      "brightBlue":    "#39566D",
+      "brightMagenta": "#624B68",
+      "brightCyan":    "#2C5A55",
+      "brightWhite":   "#1d1f21"
+    },
+
+    "ui": {
+      "background": "#F4F4F4",
+      "foreground": "#1d1f21",
+      "cursor":     "#1d1f21",
+      "selection":  "#868DA0"
+    },
+
+    "semantic": {
+      "error":     "#B55052",
+      "warning":   "#95670F",
+      "success":   "#517B37",
+      "info":      "#54738E",
+      "keyword":   "#83668B",
+      "type":      "#477872",
+      "muted":     "#647274",
+      "border":    "#8C8C8C",
+      "accent":    "#54738E",
+      "accentAlt": "#477872"
+    },
+
+    "wcag": {
+      "minContrastTextAnsiOnBg": 4.50,
+      "minContrastBrightTextAnsiOnBg": 7.00,
+      "foregroundOnBackground": 15.03,
+      "selectionOnBackground": 3.02,
+      "foregroundOnSelection": 4.98,
+      "notes": "Light variant: visible normal ANSI text colors (1-7, excluding separator black) pass WCAG AA (≥4.5:1), and visible bright ANSI text colors (9-15, excluding separator brightBlack) pass WCAG AAA (≥7:1) on the background. Selection background passes WCAG AA UI separation (≥3:1), and forced selection foreground reads at AA normal (≥4.5:1)."
+    }
+  }
+}

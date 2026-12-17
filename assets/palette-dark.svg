@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="332" viewBox="0 0 920 332" role="img" aria-labelledby="title desc">
+  <title id="title">Bruma Dark</title>
+  <desc id="desc">Terminal colors with hex values. Normal ANSI colors are above their bright counterparts.</desc>
+  <rect width="920" height="332" rx="16" fill="#141414"/>
+  <g font-family="sans-serif" font-size="14" fill="#E1E1E1">
+    <text x="28" y="44" font-size="25" font-weight="bold">Bruma Dark</text>
+    <text x="892" y="42" text-anchor="end" fill="#94A3A5">ANSI 0–7  /  Bright 8–15</text>
+    <rect x="28" y="68" width="40" height="40" rx="8" fill="#141414" stroke="#363636"/>
+    <text x="80" y="83">Background</text>
+    <text x="80" y="105" font-family="monospace" fill="#94A3A5">#141414</text>
+    <rect x="247" y="68" width="40" height="40" rx="8" fill="#E1E1E1" stroke="#363636"/>
+    <text x="299" y="83">Foreground</text>
+    <text x="299" y="105" font-family="monospace" fill="#94A3A5">#E1E1E1</text>
+    <rect x="466" y="68" width="40" height="40" rx="8" fill="#E1E1E1" stroke="#363636"/>
+    <text x="518" y="83">Cursor</text>
+    <text x="518" y="105" font-family="monospace" fill="#94A3A5">#E1E1E1</text>
+    <rect x="685" y="68" width="40" height="40" rx="8" fill="#5b6273" stroke="#363636"/>
+    <text x="737" y="83">Selection</text>
+    <text x="737" y="105" font-family="monospace" fill="#94A3A5">#5B6273</text>
+    <text x="75" y="150" text-anchor="middle">Black</text>
+    <rect x="28" y="163" width="94" height="40" rx="7" fill="#1c1c1c" stroke="#363636"/>
+    <text x="75" y="224" text-anchor="middle" font-family="monospace">#1C1C1C</text>
+    <rect x="28" y="243" width="94" height="40" rx="7" fill="#363636" stroke="#363636"/>
+    <text x="75" y="304" text-anchor="middle" font-family="monospace">#363636</text>
+    <text x="185" y="150" text-anchor="middle">Red</text>
+    <rect x="138" y="163" width="94" height="40" rx="7" fill="#EC8281"/>
+    <text x="185" y="224" text-anchor="middle" font-family="monospace">#EC8281</text>
+    <rect x="138" y="243" width="94" height="40" rx="7" fill="#FF9998"/>
+    <text x="185" y="304" text-anchor="middle" font-family="monospace">#FF9998</text>
+    <text x="295" y="150" text-anchor="middle">Green</text>
+    <rect x="248" y="163" width="94" height="40" rx="7" fill="#B5BD68"/>
+    <text x="295" y="224" text-anchor="middle" font-family="monospace">#B5BD68</text>
+    <rect x="248" y="243" width="94" height="40" rx="7" fill="#CED681"/>
+    <text x="295" y="304" text-anchor="middle" font-family="monospace">#CED681</text>
+    <text x="405" y="150" text-anchor="middle">Yellow</text>
+    <rect x="358" y="163" width="94" height="40" rx="7" fill="#F0C674"/>
+    <text x="405" y="224" text-anchor="middle" font-family="monospace">#F0C674</text>
+    <rect x="358" y="243" width="94" height="40" rx="7" fill="#FFD788"/>
+    <text x="405" y="304" text-anchor="middle" font-family="monospace">#FFD788</text>
+    <text x="515" y="150" text-anchor="middle">Blue</text>
+    <rect x="468" y="163" width="94" height="40" rx="7" fill="#84A5C1"/>
+    <text x="515" y="224" text-anchor="middle" font-family="monospace">#84A5C1</text>
+    <rect x="468" y="243" width="94" height="40" rx="7" fill="#A0C0DA"/>
+    <text x="515" y="304" text-anchor="middle" font-family="monospace">#A0C0DA</text>
+    <text x="625" y="150" text-anchor="middle">Magenta</text>
+    <rect x="578" y="163" width="94" height="40" rx="7" fill="#B597BE"/>
+    <text x="625" y="224" text-anchor="middle" font-family="monospace">#B597BE</text>
+    <rect x="578" y="243" width="94" height="40" rx="7" fill="#D0B6D8"/>
+    <text x="625" y="304" text-anchor="middle" font-family="monospace">#D0B6D8</text>
+    <text x="735" y="150" text-anchor="middle">Cyan</text>
+    <rect x="688" y="163" width="94" height="40" rx="7" fill="#7BAEA7"/>
+    <text x="735" y="224" text-anchor="middle" font-family="monospace">#7BAEA7</text>
+    <rect x="688" y="243" width="94" height="40" rx="7" fill="#97C8C1"/>
+    <text x="735" y="304" text-anchor="middle" font-family="monospace">#97C8C1</text>
+    <text x="845" y="150" text-anchor="middle">White</text>
+    <rect x="798" y="163" width="94" height="40" rx="7" fill="#94A3A5"/>
+    <text x="845" y="224" text-anchor="middle" font-family="monospace">#94A3A5</text>
+    <rect x="798" y="243" width="94" height="40" rx="7" fill="#E1E1E1"/>
+    <text x="845" y="304" text-anchor="middle" font-family="monospace">#E1E1E1</text>
+  </g>
+</svg>

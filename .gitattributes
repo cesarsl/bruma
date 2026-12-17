@@ -1,0 +1,3 @@
+# Generated themes are compared byte-for-byte by make check.
+* text=auto eol=lf
+*.png binary
