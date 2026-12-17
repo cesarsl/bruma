@@ -14,9 +14,21 @@ Ghostty shows sample terminal output in Adwaita Mono. Zed shows Bruma’s own re
 
 ## Install
 
-Download the project ZIP and extract it, or clone the repository. Run the
-commands below from the extracted folder or repository root. The themes
-are ready to use without Python. Back up any existing Bruma files first.
+Clone Bruma once in a location you plan to keep. Git is all you need.
+
+```sh
+git clone https://github.com/cesarsl/bruma.git
+cd bruma
+```
+
+Run the commands for your apps from the repository root. They create
+symbolic links to the theme files in this clone. Moving or deleting the
+clone breaks the links. If you previously copied Bruma files, move those
+copies out of the app’s themes directory before linking. Existing files
+are left untouched.
+
+To update, run `git pull --ff-only` in the clone and reload or restart your
+apps. The links stay in place. For iTerm2, reimport the updated presets.
 
 | Application | Theme files | Setup |
 | --- | --- | --- |
@@ -29,12 +41,7 @@ are ready to use without Python. Back up any existing Bruma files first.
 | OpenCode V2 | [Both variants](opencode/bruma.json) | [Configure OpenCode](#opencode-v2) |
 | Zed | [Both variants](zed/bruma.json) | [Configure Zed](#zed) |
 
-To install a single file, open its link and download the raw file.
-
 ### Codex CLI
-
-Keep the Bruma directory in place. The symbolic links below pick up changes
-from `make render` automatically.
 
 ```sh
 themes="${CODEX_HOME:-$HOME/.codex}/themes"
@@ -51,7 +58,7 @@ interface, use the matching terminal palette.
 ```sh
 themes="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/themes"
 mkdir -p "$themes"
-cp claude/*.json "$themes/"
+ln -s "$PWD"/claude/*.json "$themes/"
 ```
 
 Run `/theme` and choose **Bruma Dark** or **Bruma Light**. Restart Claude
@@ -60,8 +67,6 @@ status indicators, messages and diffs. Match your terminal background
 to the selected variant.
 
 ### Pi coding agent
-
-Keep the Bruma directory in place so the symbolic links stay valid.
 
 ```sh
 themes="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/themes"
@@ -82,8 +87,9 @@ this light/dark pair into `~/.pi/agent/settings.json`.
 ### Herdr desktop
 
 ```sh
-mkdir -p ~/.config/herdr-app/themes
-cp herdr-app/*.json ~/.config/herdr-app/themes/
+themes="$HOME/.config/herdr-app/themes"
+mkdir -p "$themes"
+ln -s "$PWD"/herdr-app/*.json "$themes/"
 ```
 
 In **Settings → Look**, select `bruma-dark` or `bruma-light`. To follow the
@@ -93,8 +99,9 @@ system appearance in a custom layout, set its root `theme` to
 ### Ghostty
 
 ```sh
-mkdir -p ~/.config/ghostty/themes
-cp ghostty/Bruma* ~/.config/ghostty/themes/
+themes="$HOME/.config/ghostty/themes"
+mkdir -p "$themes"
+ln -s "$PWD"/ghostty/Bruma* "$themes/"
 ```
 
 Add this line to your Ghostty config for automatic switching:
@@ -114,8 +121,9 @@ Bruma preset from the same menu.
 ### OpenCode V2
 
 ```sh
-mkdir -p ~/.config/opencode/themes
-cp opencode/bruma.json ~/.config/opencode/themes/
+themes="$HOME/.config/opencode/themes"
+mkdir -p "$themes"
+ln -s "$PWD"/opencode/bruma.json "$themes/"
 ```
 
 On the next launch, use `/themes` to select `bruma`, or merge the `theme`
@@ -132,11 +140,10 @@ Use `dark` or `light` instead of `system` to lock the appearance.
 
 ### Zed
 
-Copy both variants in one file:
-
 ```sh
-mkdir -p ~/.config/zed/themes
-cp zed/bruma.json ~/.config/zed/themes/
+themes="$HOME/.config/zed/themes"
+mkdir -p "$themes"
+ln -s "$PWD"/zed/bruma.json "$themes/"
 ```
 
 Run `theme selector: toggle` in Zed's command palette and choose **Bruma Dark**
