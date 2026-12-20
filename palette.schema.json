@@ -35,7 +35,8 @@
       "const": "dark"
     },
     "version": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
     },
     "ansi": {
       "$ref": "#/$defs/ansi"
@@ -56,7 +57,7 @@
   "$defs": {
     "hexColor": {
       "type": "string",
-      "pattern": "^#[0-9A-Fa-f]{6}$"
+      "pattern": "^#[0-9a-f]{6}$"
     },
     "ansi": {
       "type": "object",

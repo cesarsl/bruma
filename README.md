@@ -249,9 +249,14 @@ ANSI black and bright black are separators. These checks cover palette
 pairs. Applications can choose their own foregrounds for selected text.
 
 Zed keeps syntax colors when selecting text. Bruma uses a translucent
-selection and deeper syntax colors in the light editor. Tests estimate
-the blended background on ordinary and active lines and check for at least
-4.5:1 contrast for each mapped syntax token. Actual rendering can vary.
+selection and shifts syntax colors in light mode as needed so each mapped
+token keeps at least 4.5:1 contrast on ordinary, active, and selected lines.
+Actual rendering can vary.
+
+The generator also enforces ≥ 4.5:1 contrast on tinted surfaces via
+`ensure_contrast()` in [`bruma/color.py`](./bruma/color.py), and tests check
+those pairs across Neovim, tmux, fzf, delta, Claude Code, Pi, OpenCode
+(canvas and raised surfaces), and Zed.
 
 ## Maintaining the themes
 

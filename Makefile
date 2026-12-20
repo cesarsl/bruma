@@ -1,4 +1,4 @@
-.PHONY: render check verify package
+.PHONY: render check verify package clean
 
 render:
 	python3 -m bruma.render
@@ -12,3 +12,6 @@ verify: check
 
 package: verify
 	python3 -m bruma.package
+
+clean:
+	rm -rf dist __pycache__ bruma/__pycache__ tests/__pycache__

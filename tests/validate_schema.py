@@ -4,8 +4,15 @@ from pathlib import Path
 
 import jsonschema
 
-root = Path(__file__).resolve().parents[1]
-jsonschema.validate(
-    json.loads((root / "palette.json").read_bytes()),
-    json.loads((root / "palette.schema.json").read_bytes()),
-)
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    jsonschema.validate(
+        json.loads((ROOT / "palette.json").read_bytes()),
+        json.loads((ROOT / "palette.schema.json").read_bytes()),
+    )
+
+
+if __name__ == "__main__":
+    main()

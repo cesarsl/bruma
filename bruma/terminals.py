@@ -140,6 +140,7 @@ def opencode(palette):
                 "background": {"added": "$hue.green.800", "removed": "$hue.red.800"},
             },
         },
+        # Base syntax keeps $hue.* fallbacks for schema compatibility; each mode overrides from semantic roles.
         "syntax": {
             "comment": "$hue.gray.400", "keyword": "$hue.purple.400",
             "function": "$hue.blue.400", "variable": fg, "string": "$hue.green.400",

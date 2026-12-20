@@ -3,9 +3,4 @@ __pycache__/
 .ruff_cache/
 .venv/
 dist/
-graft/.cache/
-.opencode/
-.codex/
-.agents/
-.aws/
 .DS_Store
