@@ -5,6 +5,7 @@ import plistlib
 from pathlib import Path
 
 from agent_themes import claude, codex, pi_theme
+from cli_themes import bat_theme, delta_gitconfig, fzf_shell, nvim_lua, starship_toml, tmux_conf
 from zed_theme import zed_variant
 
 ROOT = Path(__file__).resolve().parent
@@ -216,6 +217,12 @@ def render(palette):
         yield f"codex/bruma-{mode}.tmTheme", codex(p)
         yield f"claude/bruma-{mode}.json", as_json(claude(p, mix))
         yield f"pi/bruma-{mode}.json", as_json(pi_theme(p, mix))
+        yield f"bat/{name}.tmTheme", bat_theme(p, mix)
+        yield f"delta/bruma-{mode}.gitconfig", delta_gitconfig(p, mix)
+        yield f"fzf/bruma-{mode}.sh", fzf_shell(p, mix)
+        yield f"tmux/bruma-{mode}.conf", tmux_conf(p, mix)
+        yield f"starship/bruma-{mode}.toml", starship_toml(p)
+        yield f"nvim/colors/bruma-{mode}.lua", nvim_lua(p, ansi, mix)
     yield "opencode/bruma.json", as_json(opencode(variants))
     yield "zed/bruma.json", as_json({
         "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
@@ -237,7 +244,7 @@ if __name__ == "__main__":
             if not path.exists() or path.read_bytes() != content.encode():
                 stale.append(filename)
         else:
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content.encode())
     if stale:
         raise SystemExit("Run make render to update: " + ", ".join(stale))

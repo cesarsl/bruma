@@ -13,6 +13,7 @@ def main():
     files = [
         "LICENSE", "README.md", "CHANGELOG.md", "CONTRIBUTING.md",
         "palette.json", "palette.schema.json", "Makefile", "render.py", "zed_theme.py", "agent_themes.py",
+        "cli_themes.py",
         "package_themes.py", "requirements-dev.txt", "tests/test_themes.py",
         "tests/validate_schema.py",
         "assets/screenshots/opencode-dark.png",

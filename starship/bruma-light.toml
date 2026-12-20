@@ -1,0 +1,51 @@
+# Bruma Light palette for Starship
+palette = "bruma_light"
+
+[character]
+success_symbol = "[❯](bold success)"
+error_symbol = "[❯](bold error)"
+vimcmd_symbol = "[❮](bold accent)"
+
+[directory]
+style = "bold accent"
+read_only_style = "error"
+
+[git_branch]
+style = "keyword"
+
+[git_status]
+style = "warning"
+
+[hostname]
+style = "accent_alt"
+
+[username]
+style_user = "muted"
+style_root = "bold error"
+
+[cmd_duration]
+style = "warning"
+
+[status]
+style = "error"
+
+[palettes.bruma_light]
+background = "#F4F4F4"
+foreground = "#1d1f21"
+selection = "#868DA0"
+muted = "#647274"
+border = "#8C8C8C"
+accent = "#54738E"
+accent_alt = "#477872"
+error = "#B55052"
+warning = "#95670F"
+success = "#517B37"
+info = "#54738E"
+keyword = "#83668B"
+type = "#477872"
+red = "#B55052"
+green = "#517B37"
+yellow = "#95670F"
+blue = "#54738E"
+magenta = "#83668B"
+cyan = "#477872"

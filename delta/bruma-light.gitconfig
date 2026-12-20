@@ -1,0 +1,20 @@
+# Bruma Light theme for git-delta
+[delta]
+	light = true
+	syntax-theme = "Bruma Light"
+	minus-style = syntax "#eadada"
+	minus-emph-style = syntax "#e0c0c0"
+	minus-non-emph-style = syntax "#eadada"
+	plus-style = syntax "#dae1d6"
+	plus-emph-style = syntax "#c0cdb8"
+	plus-non-emph-style = syntax "#dae1d6"
+	line-numbers-left-style = "#8C8C8C"
+	line-numbers-right-style = "#8C8C8C"
+	line-numbers-minus-style = "#B55052"
+	line-numbers-plus-style = "#517B37"
+	line-numbers-zero-style = "#647274"
+	hunk-header-style = "#54738E" "#e1e5e8" bold
+	hunk-header-decoration-style = "#8C8C8C" box
+	file-style = "#1d1f21" bold
+	file-decoration-style = "#8C8C8C" ul
+	blame-palette = "#F4F4F4" "#dddddd" "#cacaca"

@@ -1,5 +1,6 @@
 import json
 import plistlib
+import tomllib
 import unittest
 from xml.etree import ElementTree
 
@@ -90,3 +91,40 @@ class Themes(unittest.TestCase):
                         for panel, bg in colors.items():
                             if panel.endswith("Bg"):
                                 self.assertGreaterEqual(contrast(color, bg), 4.5, (key, panel))
+
+    def test_cli_themes(self):
+        palette = read("palette.json")
+        for mode, variant in (("dark", palette), ("light", palette["light"])):
+            with self.subTest(mode=mode):
+                ui = variant["ui"]
+                name = "Bruma " + mode.title()
+                bat = plistlib.loads((ROOT / f"bat/{name}.tmTheme").read_bytes())
+                self.assertEqual(bat["name"], name)
+                base, *rules = bat["settings"]
+                self.assertEqual(base["settings"]["background"], ui["background"])
+                for rule in rules:
+                    self.assertTrue(rule["scope"])
+                    self.assertGreaterEqual(contrast(rule["settings"]["foreground"],
+                                                     ui["background"]), 4.5)
+
+                delta = (ROOT / f"delta/bruma-{mode}.gitconfig").read_text()
+                self.assertIn(f'syntax-theme = "{name}"', delta)
+                self.assertIn(f"{mode} = true", delta)
+
+                fzf = (ROOT / f"fzf/bruma-{mode}.sh").read_text()
+                self.assertIn(f"bg:{ui['background']}", fzf)
+                self.assertIn(f"fg:{ui['foreground']}", fzf)
+
+                tmux = (ROOT / f"tmux/bruma-{mode}.conf").read_text()
+                self.assertIn(f"mode-style \"bg={ui['selection']},fg={ui['foreground']}\"", tmux)
+
+                starship = tomllib.loads((ROOT / f"starship/bruma-{mode}.toml").read_text())
+                pname = f"bruma_{mode}"
+                self.assertEqual(starship["palette"], pname)
+                self.assertEqual(starship["palettes"][pname]["background"], ui["background"])
+
+                nvim = (ROOT / f"nvim/colors/bruma-{mode}.lua").read_text()
+                self.assertIn(f'vim.g.colors_name = "bruma-{mode}"', nvim)
+                self.assertIn(f'vim.o.background = "{mode}"', nvim)
+                for i, key in enumerate(ANSI):
+                    self.assertIn(f'vim.g.terminal_color_{i} = "{variant["ansi"][key]}"', nvim)

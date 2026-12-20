@@ -40,6 +40,12 @@ apps. The links stay in place. For iTerm2, reimport the updated presets.
 | iTerm2 | [Dark](iterm/Bruma%20Dark.itermcolors) · [Light](iterm/Bruma%20Light.itermcolors) | [Import presets](#iterm2) |
 | OpenCode V2 | [Both variants](opencode/bruma.json) | [Configure OpenCode](#opencode-v2) |
 | Zed | [Both variants](zed/bruma.json) | [Configure Zed](#zed) |
+| bat | [Dark](bat/Bruma%20Dark.tmTheme) · [Light](bat/Bruma%20Light.tmTheme) | [Configure bat](#bat) |
+| delta | [Dark](delta/bruma-dark.gitconfig) · [Light](delta/bruma-light.gitconfig) | [Configure delta](#delta) |
+| fzf | [Dark](fzf/bruma-dark.sh) · [Light](fzf/bruma-light.sh) | [Configure fzf](#fzf) |
+| Neovim | [Dark](nvim/colors/bruma-dark.lua) · [Light](nvim/colors/bruma-light.lua) | [Configure Neovim](#neovim) |
+| Starship | [Dark](starship/bruma-dark.toml) · [Light](starship/bruma-light.toml) | [Configure Starship](#starship) |
+| tmux | [Dark](tmux/bruma-dark.conf) · [Light](tmux/bruma-light.conf) | [Configure tmux](#tmux) |
 
 ### Codex CLI
 
@@ -159,6 +165,63 @@ or **Bruma Light**. To follow the system appearance, merge this into your Zed se
 }
 ```
 
+### bat
+
+```sh
+themes="$(bat --config-dir)/themes"
+mkdir -p "$themes"
+ln -s "$PWD"/bat/*.tmTheme "$themes/"
+bat cache --build
+```
+
+Add `--theme="Bruma Dark"` (or `"Bruma Light"`) to `$(bat --config-dir)/config`.
+
+### delta
+
+Install the [bat](#bat) themes first so delta can use `syntax-theme`, then
+include either variant in `~/.gitconfig`:
+
+```ini
+[include]
+	path = ~/Projects/github.com/cesarsl/bruma/delta/bruma-dark.gitconfig
+```
+
+### fzf
+
+Source either variant from your shell config:
+
+```sh
+. ~/Projects/github.com/cesarsl/bruma/fzf/bruma-dark.sh
+```
+
+### Neovim
+
+```sh
+themes="${XDG_CONFIG_HOME:-$HOME/.config}/nvim/colors"
+mkdir -p "$themes"
+ln -s "$PWD"/nvim/colors/bruma-*.lua "$themes/"
+```
+
+Then run `:colorscheme bruma-dark` (or `bruma-light`), or set it in `init.lua`:
+
+```lua
+vim.cmd.colorscheme("bruma-dark")
+```
+
+### Starship
+
+Merge `starship/bruma-dark.toml` (or `bruma-light.toml`) into
+`~/.config/starship.toml`. Both define `[palettes.bruma_dark]` /
+`[palettes.bruma_light]` and set `palette` accordingly.
+
+### tmux
+
+Source either variant from `~/.tmux.conf`:
+
+```tmux
+source-file ~/Projects/github.com/cesarsl/bruma/tmux/bruma-dark.conf
+```
+
 ## Palette
 
 Each column pairs a normal ANSI color with its bright variant below.
@@ -197,7 +260,8 @@ sage. When changing a color, review both variants and the `wcag` metadata.
 [`palette.schema.json`](./palette.schema.json) provides editor validation.
 
 [`render.py`](./render.py) generates the themes, with coding agent mappings in
-[`agent_themes.py`](./agent_themes.py) and Zed mappings in
+[`agent_themes.py`](./agent_themes.py), CLI/editor mappings in
+[`cli_themes.py`](./cli_themes.py), and Zed mappings in
 [`zed_theme.py`](./zed_theme.py). ANSI order is
 explicit so reordering JSON keys is safe. OpenCode's intermediate shades
 and orange scale are interpolated from the palette. Change app-specific
