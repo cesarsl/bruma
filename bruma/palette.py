@@ -1,27 +1,56 @@
-"""Palette loading, normalization, variant iteration, and WCAG validation."""
+"""Palette loading, structure checks, variant iteration, and WCAG validation."""
 import json
+import math
+import re
 from pathlib import Path
 
-from bruma.color import ANSI, contrast, normalize_hex
+from bruma.color import ANSI, contrast
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _normalize_variant(variant):
-    normalized = dict(variant)
-    for section in ("ansi", "ui", "semantic"):
-        normalized[section] = {
-            key: normalize_hex(color) for key, color in variant[section].items()
-        }
-    return normalized
+def _validate_structure(palette):
+    """Check the local palette schema's field rules without runtime dependencies."""
+    schema = json.loads((ROOT / "palette.schema.json").read_bytes())
+
+    def visit(value, rule, path):
+        if "$ref" in rule:
+            rule = schema["$defs"][rule["$ref"].removeprefix("#/$defs/")]
+        if "const" in rule:
+            if value != rule["const"]:
+                raise ValueError(f"{path}: expected {rule['const']!r}")
+            return
+
+        kind = rule["type"]
+        if kind == "object":
+            if not isinstance(value, dict):
+                raise ValueError(f"{path}: expected an object")
+            for key in rule["required"]:
+                if key not in value:
+                    raise ValueError(f"{path}.{key}: missing required field")
+            for key, child in value.items():
+                if key not in rule["properties"]:
+                    raise ValueError(f"{path}.{key}: unknown field")
+                visit(child, rule["properties"][key], f"{path}.{key}")
+        elif kind == "string":
+            if not isinstance(value, str):
+                raise ValueError(f"{path}: expected a string")
+            if "pattern" in rule and not re.fullmatch(rule["pattern"], value):
+                raise ValueError(f"{path}: expected {rule['pattern']}, got {value!r}")
+        elif kind == "number":
+            if type(value) is not int and not (isinstance(value, float) and math.isfinite(value)):
+                raise ValueError(f"{path}: expected a finite number")
+        else:
+            raise ValueError(f"{path}: unsupported schema type {kind!r}")
+
+    visit(palette, schema, "palette")
 
 
 def load_palette(path=None):
     source = ROOT / "palette.json" if path is None else Path(path)
     palette = json.loads(source.read_text(encoding="utf-8"))
-    normalized = _normalize_variant(palette)
-    normalized["light"] = _normalize_variant(palette["light"])
-    return normalized
+    _validate_structure(palette)
+    return palette
 
 
 def iter_variants(palette):

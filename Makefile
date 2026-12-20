@@ -1,4 +1,4 @@
-.PHONY: render check verify package clean
+.PHONY: render check verify integration package clean
 
 render:
 	python3 -m bruma.render
@@ -9,6 +9,9 @@ check:
 
 verify: check
 	python3 tests/validate_schema.py
+
+integration:
+	python3 -m unittest discover -s tests -p integration.py -v
 
 package: verify
 	python3 -m bruma.package

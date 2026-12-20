@@ -1,5 +1,7 @@
 """Shared color math, normalization, and WCAG contrast helpers."""
 
+DIFF_TINT = 0.16
+
 NORMAL = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
 ANSI = NORMAL + tuple("bright" + name.title() for name in NORMAL)
 
@@ -35,24 +37,41 @@ def ensure_contrast(color, surfaces, minimum=4.5):
     """Shift color toward black or white just enough to clear minimum contrast."""
     if isinstance(surfaces, str):
         surfaces = (surfaces,)
+    surfaces = tuple(surfaces)
     color = normalize_hex(color)
     if all(contrast(color, surface) >= minimum for surface in surfaces):
         return color
 
-    anchor = min(surfaces, key=lambda surface: contrast(color, surface))
-    pole = (
-        "#000000"
-        if contrast("#000000", anchor) >= contrast("#ffffff", anchor)
-        else "#ffffff"
-    )
-    low, high = 0.0, 1.0
-    best = pole
-    for _ in range(16):
-        mid = (low + high) / 2
-        candidate = mix(color, pole, mid)
-        if all(contrast(candidate, surface) >= minimum for surface in surfaces):
-            best = candidate
-            high = mid
-        else:
-            low = mid
-    return best
+    # A mix can pass between two surfaces even if neither endpoint passes.
+    # Once we cross a failing surface's threshold, moving farther in the
+    # same direction can only increase contrast against that surface.
+    options = []
+    for pole in ("#000000", "#ffffff"):
+        candidate = color
+        amount = 0.0
+        while True:
+            failing = next(
+                (s for s in surfaces if contrast(candidate, s) < minimum), None
+            )
+            if failing is None:
+                options.append((amount, candidate))
+                break
+            if contrast(pole, failing) < minimum:
+                break
+
+            low, high = amount, 1.0
+            for _ in range(20):
+                mid = (low + high) / 2
+                if contrast(mix(color, pole, mid), failing) >= minimum:
+                    high = mid
+                else:
+                    low = mid
+            amount = high
+            candidate = mix(color, pole, amount)
+
+    if not options:
+        raise ValueError(
+            f"Cannot adjust {color} toward black or white to reach "
+            f"{minimum}:1 contrast on {', '.join(surfaces)}"
+        )
+    return min(options)[1]

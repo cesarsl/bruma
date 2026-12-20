@@ -12,23 +12,70 @@ Ghostty shows sample terminal output in Adwaita Mono. Zed shows Bruma’s own re
 
 [View Bruma Dark in OpenCode](assets/screenshots/opencode-dark.png)
 
+### Editor and shell previews
+
+| Bruma Dark | Bruma Light |
+| --- | --- |
+| ![Dark Python syntax, diff and prompt](assets/preview-dark.svg) | ![Light Python syntax, diff and prompt](assets/preview-light.svg) |
+
+These illustrations use the theme colors for Neovim, delta and Starship.
+Fonts and spacing depend on your terminal.
+
 ## Install
 
-Clone Bruma once in a location you plan to keep. Git is all you need.
+Clone Bruma once in a location you plan to keep. The manual setup only needs Git.
 
 ```sh
 git clone https://github.com/cesarsl/bruma.git
 cd bruma
 ```
 
-Run the commands for your apps from the repository root. They create
+Choose the helper below or run the manual commands for your apps from the repository root. Both create
 symbolic links to the theme files in this clone. Moving or deleting the
 clone breaks the links. If you previously copied Bruma files, move those
 copies out of the app’s themes directory before linking. Existing files
 are left untouched.
 
 To update, run `git pull --ff-only` in the clone and reload or restart your
-apps. The links stay in place. For iTerm2, reimport the updated presets.
+apps. The links stay in place. If you use bat or delta, run
+`bat cache --build` after pulling to refresh the cached syntax themes.
+For iTerm2, reimport the updated presets.
+
+### Optional installer
+
+With Python 3.11 or newer, choose the apps you use. For example, preview
+the links for Ghostty, Neovim and bat, then apply them with the second command.
+
+```sh
+python3 -m bruma.install --dry-run ghostty nvim bat
+python3 -m bruma.install ghostty nvim bat
+bat cache --build
+```
+
+Available names are `bat`, `claude`, `codex`, `ghostty`, `herdr-app`, `nvim`,
+`opencode`, `pi` and `zed`. The helper links both appearances. It checks
+for conflicts first and skips links already pointing to this clone.
+Follow the setup links below to select the theme in each app. Skip the
+manual linking commands if you used the helper.
+
+To uninstall, switch away from Bruma in the affected apps and run the
+following with your chosen app names.
+
+```sh
+python3 -m bruma.install --uninstall ghostty nvim bat
+bat cache --build
+```
+
+Use `--dry-run` with either Python command to inspect the links first. Uninstall
+removes only absolute links pointing directly to the matching files in
+this clone, including links made by the manual commands. Run it before
+moving the clone. Refresh bat’s cache whenever you add or remove its
+themes. Use `batcat` in place of `bat` if that is your executable name.
+
+### Application setup
+
+iTerm2, delta, fzf, Starship and tmux use the manual steps below.
+The helper leaves your existing settings and shell configuration untouched.
 
 | Application | Theme files | Setup |
 | --- | --- | --- |
@@ -197,7 +244,7 @@ Source either variant from your shell config:
 ### Neovim
 
 ```sh
-themes="${XDG_CONFIG_HOME:-$HOME/.config}/nvim/colors"
+themes="${XDG_CONFIG_HOME:-$HOME/.config}/${NVIM_APPNAME:-nvim}/colors"
 mkdir -p "$themes"
 ln -s "$PWD"/nvim/colors/bruma-*.lua "$themes/"
 ```
@@ -258,6 +305,10 @@ The generator also enforces ≥ 4.5:1 contrast on tinted surfaces via
 those pairs across Neovim, tmux, fzf, delta, Claude Code, Pi, OpenCode
 (canvas and raised surfaces), and Zed.
 
+The tests check bat syntax colors against highlighted lines and delta’s
+added, removed and emphasized text backgrounds. They also check Neovim
+syntax colors against all four diff backgrounds.
+
 ## Maintaining the themes
 
 Edit [`palette.json`](./palette.json) for shared color changes. The root
@@ -265,25 +316,29 @@ defines dark colors; `light` stores the light variant explicitly. Its
 starting point was OKLCH lightness inversion, with greens shifted toward
 sage. When changing a color, review both variants and the `wcag` metadata.
 [`palette.schema.json`](./palette.schema.json) provides editor validation.
+Use lowercase six-digit hex colors such as `#b5bd68`. The renderer checks
+field paths, color formats and output names before writing any exports.
 
 [`bruma/render.py`](./bruma/render.py) orchestrates theme generation using
 shared color/contrast helpers in [`bruma/color.py`](./bruma/color.py) and
 [`bruma/palette.py`](./bruma/palette.py), with terminal/OpenCode mappings in
 [`bruma/terminals.py`](./bruma/terminals.py), coding agent mappings in
-[`bruma/agents.py`](./bruma/agents.py), CLI/editor mappings in
-[`bruma/cli.py`](./bruma/cli.py), Zed mappings in
+[`bruma/agents.py`](./bruma/agents.py), CLI mappings in
+[`bruma/cli.py`](./bruma/cli.py), Neovim mappings in
+[`bruma/nvim.py`](./bruma/nvim.py), Zed mappings in
 [`bruma/zed.py`](./bruma/zed.py), and shared TextMate helpers in
 [`bruma/textmate.py`](./bruma/textmate.py). ANSI order is
 explicit so reordering JSON keys is safe. OpenCode's intermediate shades
 and orange scale are interpolated from the palette. Change app-specific
-role mappings in the renderer, then run these commands with Python 3:
+role mappings in the renderer, then run these commands with Python 3.11 or newer:
 
 ```sh
-make render  # regenerate themes and palette SVGs
+make render  # regenerate themes, previews and palette SVGs
 make check   # check contrast floors and detect missing or stale outputs
 ```
 
-See [Contributing](CONTRIBUTING.md) for schema validation and packaging.
+See [Contributing](CONTRIBUTING.md) for schema validation, application
+checks with `make integration`, and packaging.
 The [changelog](CHANGELOG.md) tracks release changes.
 
 ## License

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="440" viewBox="0 0 520 440" role="img" aria-labelledby="title desc">
+<title id="title">Bruma Dark application samples</title>
+<desc id="desc">Neovim Python syntax, a delta diff changing the greeting from Hello to Welcome, and a Starship prompt.</desc>
+<rect width="520" height="440" rx="16" fill="#141414"/>
+<g font-family="monospace" font-size="17" xml:space="preserve" fill="#e1e1e1">
+<text x="24" y="35" font-family="sans-serif" font-weight="bold">Neovim</text>
+<text x="496" y="35" text-anchor="end" font-size="14" fill="#94a3a5">greeting.py</text>
+<path d="M24 49h472" stroke="#363636"/>
+<rect x="14" y="144" width="492" height="28" rx="4" fill="#1b1b1b"/>
+<text x="24" y="80"><tspan fill="#94a3a5">1</tspan></text>
+<text x="24" y="108"><tspan fill="#94a3a5">2</tspan></text>
+<text x="24" y="136"><tspan fill="#94a3a5">3</tspan></text>
+<text x="24" y="164"><tspan fill="#e1e1e1">4</tspan></text>
+<text x="62" y="80"><tspan fill="#99a8a9"># A greeting for the morning</tspan></text>
+<text x="62" y="108"><tspan fill="#b89cc1">def </tspan><tspan fill="#89a9c3">greet</tspan><tspan fill="#e1e1e1">(name: </tspan><tspan fill="#7cafa8">str</tspan><tspan fill="#e1e1e1">):</tspan></text>
+<text x="62" y="136"><tspan fill="#e1e1e1">    message = </tspan><tspan fill="#b5bd68">"Welcome, "</tspan></text>
+<text x="62" y="164"><tspan fill="#b89cc1">    return </tspan><tspan fill="#e1e1e1">message </tspan><tspan fill="#7cafa8">+</tspan><tspan fill="#e1e1e1"> name</tspan></text>
+<text x="24" y="218" font-family="sans-serif" font-weight="bold">delta</text>
+<text x="496" y="218" text-anchor="end" font-size="14" fill="#94a3a5">greeting.py</text>
+<path d="M24 232h472" stroke="#363636"/>
+<rect x="14" y="244" width="492" height="28" rx="4" fill="#372625"/>
+<rect x="187" y="244" width="51.20" height="28" fill="#593737"/>
+<text x="24" y="264"><tspan fill="#f1a1a0">-</tspan><tspan fill="#e1e1e1">    message = </tspan><tspan fill="#b5bd68">"Hello, "</tspan></text>
+<rect x="14" y="274" width="492" height="28" rx="4" fill="#2e2f21"/>
+<rect x="187" y="274" width="71.68" height="28" fill="#484a2f"/>
+<text x="24" y="294"><tspan fill="#b5bd68">+</tspan><tspan fill="#e1e1e1">    message = </tspan><tspan fill="#b5bd68">"Welcome, "</tspan></text>
+<text x="24" y="350" font-family="sans-serif" font-weight="bold">Starship</text>
+<text x="496" y="350" text-anchor="end" font-size="14" fill="#94a3a5">shell</text>
+<path d="M24 364h472" stroke="#363636"/>
+<text x="24" y="394"><tspan fill="#84a5c1">~/bruma </tspan><tspan fill="#b597be">main</tspan></text>
+<text x="24" y="420"><tspan fill="#b5bd68">❯ </tspan><tspan fill="#e1e1e1">python greeting.py</tspan></text>
+</g>
+</svg>
