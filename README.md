@@ -183,7 +183,7 @@ include either variant in `~/.gitconfig`:
 
 ```ini
 [include]
-	path = ~/Projects/github.com/cesarsl/bruma/delta/bruma-dark.gitconfig
+	path = /path/to/bruma/delta/bruma-dark.gitconfig
 ```
 
 ### fzf
@@ -191,7 +191,7 @@ include either variant in `~/.gitconfig`:
 Source either variant from your shell config:
 
 ```sh
-. ~/Projects/github.com/cesarsl/bruma/fzf/bruma-dark.sh
+. /path/to/bruma/fzf/bruma-dark.sh
 ```
 
 ### Neovim
@@ -219,7 +219,7 @@ Merge `starship/bruma-dark.toml` (or `bruma-light.toml`) into
 Source either variant from `~/.tmux.conf`:
 
 ```tmux
-source-file ~/Projects/github.com/cesarsl/bruma/tmux/bruma-dark.conf
+source-file /path/to/bruma/tmux/bruma-dark.conf
 ```
 
 ## Palette
