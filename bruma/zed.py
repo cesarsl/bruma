@@ -1,7 +1,10 @@
-"""Map Bruma's palette roles to Zed's editor, terminal and syntax tokens."""
+"""Zed editor, terminal, and syntax theme renderer."""
+from bruma.color import NORMAL, ensure_contrast, mix
+from bruma.palette import iter_variants, variant_title
+from bruma.terminals import as_json
 
 
-def syntax_colors(ansi, roles, fg):
+def _syntax_colors(ansi, roles, fg):
     groups = [
         (fg, "primary embedded variable property emphasis emphasis.strong"),
         (roles["muted"], "comment comment.doc hint predictive punctuation punctuation.delimiter"),
@@ -23,14 +26,14 @@ def syntax_colors(ansi, roles, fg):
     return syntax
 
 
-def zed_variant(palette, normal, mix):
-    ui, ansi, roles = palette["ui"], palette["ansi"], palette["semantic"]
+def zed_variant(variant):
+    ui, ansi, roles = variant["ui"], variant["ansi"], variant["semantic"]
     bg, fg = ui["background"], ui["foreground"]
     accent, muted, border = roles["accent"], roles["muted"], roles["border"]
-    panel = mix(bg, border, .20)
-    raised = mix(bg, border, .35)
-    hover = mix(bg, accent, .12)
-    active = mix(bg, accent, .20)
+    panel = mix(bg, border, 0.20)
+    raised = mix(bg, border, 0.35)
+    hover = mix(bg, accent, 0.12)
+    active = mix(bg, accent, 0.20)
     clear = bg + "00"
     style = {
         "background": bg, "surface.background": panel, "elevated_surface.background": raised,
@@ -64,17 +67,17 @@ def zed_variant(palette, normal, mix):
         style[key + ".accent"] = ansi["brightBlue"]
         style[key + ".muted"] = muted
         style[key + ".placeholder"] = muted
-        style[key + ".disabled"] = mix(muted, bg, .30)
+        style[key + ".disabled"] = mix(muted, bg, 0.30)
     for key in ("element", "ghost_element"):
         style[key + ".background"] = raised if key == "element" else clear
         style[key + ".hover"] = hover
         style[key + ".active"] = active
         style[key + ".selected"] = active
         style[key + ".disabled"] = panel
-    for name in normal:
+    for name in NORMAL:
         style["terminal.ansi." + name] = ansi[name]
         style["terminal.ansi.bright_" + name] = ansi["bright" + name.title()]
-        style["terminal.ansi.dim_" + name] = mix(ansi[name], bg, .20)
+        style["terminal.ansi.dim_" + name] = mix(ansi[name], bg, 0.20)
 
     statuses = {
         "error": "error", "warning": "warning", "info": "info", "success": "success",
@@ -88,18 +91,28 @@ def zed_variant(palette, normal, mix):
         style[key + ".border"] = roles[role] + "66"
 
     # Zed keeps syntax colors on selected text, so use a translucent selection.
-    mode = palette["appearance"]
+    mode = variant["appearance"]
     opacity = "60" if mode == "dark" else "50"
+    selection = ui["selection"] + opacity
     style["players"] = [{
-        "cursor": ui["cursor"], "background": ui["cursor"], "selection": ui["selection"] + opacity,
+        "cursor": ui["cursor"], "background": ui["cursor"], "selection": selection,
     }]
     for name in ("blue", "magenta", "green", "yellow", "cyan", "red"):
         color = ansi[name]
         style["players"].append({"cursor": color, "background": color, "selection": color + "40"})
-    style["syntax"] = syntax_colors(ansi, roles, fg)
-    if mode == "light":
-        # Leave enough contrast for colored tokens on the selection and active line.
-        for token in style["syntax"].values():
-            if token["color"] != fg:
-                token["color"] = mix(token["color"], "#000000", .27)
-    return {"name": f"Bruma {mode.title()}", "appearance": mode, "style": style}
+    style["syntax"] = _syntax_colors(ansi, roles, fg)
+    alpha = int(opacity, 16) / 255
+    surfaces = (bg, panel, mix(bg, ui["selection"], alpha), mix(panel, ui["selection"], alpha))
+    for token in style["syntax"].values():
+        if token["color"] != fg:
+            token["color"] = ensure_contrast(token["color"], surfaces, 4.5)
+    return {"name": variant_title(variant), "appearance": mode, "style": style}
+
+
+def zed(palette):
+    return as_json({
+        "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+        "name": palette["name"],
+        "author": palette["author"],
+        "themes": [zed_variant(variant) for _, variant in iter_variants(palette)],
+    })

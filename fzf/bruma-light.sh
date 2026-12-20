@@ -1,2 +1,2 @@
 # Bruma Light theme for fzf
-export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS }--color=bg:#F4F4F4,bg+:#d0d0d0,fg:#1d1f21,fg+:#1d1f21,gutter:#F4F4F4,hl:#54738E,hl+:#39566D,info:#647274,prompt:#54738E,pointer:#477872,marker:#517B37,spinner:#95670F,header:#647274,border:#8C8C8C,label:#647274,query:#1d1f21"
+export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS }--color=bg:#f4f4f4,bg+:#d0d0d0,fg:#1d1f21,fg+:#1d1f21,gutter:#f4f4f4,hl:#445c72,hl+:#39566d,info:#505b5d,prompt:#445c72,pointer:#39605c,marker:#41622c,spinner:#77520c,header:#505b5d,border:#8c8c8c,label:#505b5d,query:#1d1f21"

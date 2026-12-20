@@ -10,11 +10,11 @@
 	plus-non-emph-style = syntax "#2e2f21"
 	line-numbers-left-style = "#363636"
 	line-numbers-right-style = "#363636"
-	line-numbers-minus-style = "#EC8281"
-	line-numbers-plus-style = "#B5BD68"
-	line-numbers-zero-style = "#94A3A5"
-	hunk-header-style = "#84A5C1" "#212529" bold
+	line-numbers-minus-style = "#ec8281"
+	line-numbers-plus-style = "#b5bd68"
+	line-numbers-zero-style = "#94a3a5"
+	hunk-header-style = "#84a5c1" "#212529" bold
 	hunk-header-decoration-style = "#363636" box
-	file-style = "#E1E1E1" bold
+	file-style = "#e1e1e1" bold
 	file-decoration-style = "#363636" ul
 	blame-palette = "#141414" "#1b1b1b" "#222222"

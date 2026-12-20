@@ -1,2 +1,2 @@
 # Bruma Dark theme for fzf
-export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS }--color=bg:#141414,bg+:#202020,fg:#E1E1E1,fg+:#E1E1E1,gutter:#141414,hl:#84A5C1,hl+:#A0C0DA,info:#94A3A5,prompt:#84A5C1,pointer:#7BAEA7,marker:#B5BD68,spinner:#F0C674,header:#94A3A5,border:#363636,label:#94A3A5,query:#E1E1E1"
+export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS }--color=bg:#141414,bg+:#202020,fg:#e1e1e1,fg+:#e1e1e1,gutter:#141414,hl:#84a5c1,hl+:#a0c0da,info:#94a3a5,prompt:#84a5c1,pointer:#7baea7,marker:#b5bd68,spinner:#f0c674,header:#94a3a5,border:#363636,label:#94a3a5,query:#e1e1e1"

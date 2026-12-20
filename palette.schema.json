@@ -8,6 +8,7 @@
   "required": [
     "$schema",
     "name",
+    "author",
     "description",
     "appearance",
     "version",
@@ -22,6 +23,9 @@
       "type": "string"
     },
     "name": {
+      "type": "string"
+    },
+    "author": {
       "type": "string"
     },
     "description": {

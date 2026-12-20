@@ -4,10 +4,17 @@ For a rendering issue, include the application version, operating system,
 appearance and steps to reproduce it. A cropped screenshot with sample content
 helps show which colors overlap.
 
-Edit `palette.json` for shared colors, `zed_theme.py` for Zed,
-`agent_themes.py` for Codex, Claude Code and Pi, or
-`render.py` for the other apps. Run `make render` and include the regenerated
-files in your change. Run `make check` with Python 3 and Make.
+Edit `palette.json` for shared colors, or the matching renderer under `bruma/`:
+
+- `bruma/terminals.py` for Ghostty, Herdr desktop, iTerm2, OpenCode and palette SVGs
+- `bruma/agents.py` for Codex CLI, Claude Code and Pi
+- `bruma/cli.py` for bat, delta, fzf, Neovim, Starship and tmux
+- `bruma/zed.py` for Zed
+- `bruma/textmate.py` for shared TextMate (`.tmTheme`) helpers
+- `bruma/color.py` and `bruma/palette.py` for color math, normalization and WCAG checks
+
+Run `make render` and include the regenerated files in your change. Run
+`make check` with Python 3 and Make.
 
 For the same schema validation as CI, use a virtual environment.
 

@@ -1,57 +1,53 @@
-"""Map Bruma's palette to CLI tools and terminal editors."""
-import plistlib
+"""CLI tool and terminal editor theme renderers."""
+from bruma.color import ensure_contrast, mix
+from bruma.palette import ansi_list, variant_slug, variant_title
+from bruma.textmate import CORE_SCOPES, tm_theme
+
+BAT_SCOPES = (
+    ("muted", "comment, punctuation.definition.comment, markup.quote", "italic"),
+    *CORE_SCOPES[1:2],
+    ("type", "entity.name.type, entity.name.class, support.type, support.class, storage.type", None),
+    *CORE_SCOPES[3:4],
+    ("accentAlt", "entity.name.tag, entity.other.attribute-name, variable.parameter, meta.decorator", None),
+    ("success", "string, markup.inserted, markup.inline.raw", None),
+    ("warning", "constant.numeric, constant.character.escape, support.constant, markup.changed", None),
+    *CORE_SCOPES[7:8],
+    ("info", "markup.underline.link", "underline"),
+    ("foreground", "markup.bold", "bold"),
+    ("foreground", "markup.italic", "italic"),
+)
 
 
-def bat_theme(p, mix):
-    ui, roles = p["ui"], p["semantic"]
+def bat_theme(variant):
+    ui, roles = variant["ui"], variant["semantic"]
     bg = ui["background"]
-    settings = [{"settings": {
-        "background": bg,
-        "foreground": ui["foreground"],
-        "selection": ui["selection"],
-        "caret": ui["cursor"],
-        "lineHighlight": mix(bg, roles["border"], .22),
-        "gutterForeground": roles["muted"],
-        "invisibles": roles["border"],
-    }}]
-    for role, scope, font_style in (
-        ("muted", "comment, punctuation.definition.comment, markup.quote", "italic"),
-        ("keyword", "keyword, storage, constant.language", None),
-        ("type", "entity.name.type, entity.name.class, support.type, support.class, storage.type", None),
-        ("accent", "entity.name.function, variable.function, support.function, markup.heading", None),
-        ("accentAlt", "entity.name.tag, entity.other.attribute-name, variable.parameter, meta.decorator", None),
-        ("success", "string, markup.inserted, markup.inline.raw", None),
-        ("warning", "constant.numeric, constant.character.escape, support.constant, markup.changed", None),
-        ("error", "invalid, markup.deleted", None),
-        ("info", "markup.underline.link", "underline"),
-        ("foreground", "markup.bold", "bold"),
-        ("foreground", "markup.italic", "italic"),
-    ):
-        color = ui["foreground"] if role == "foreground" else roles[role]
-        style = {"foreground": color}
-        if font_style:
-            style["fontStyle"] = font_style
-        settings.append({"scope": scope, "settings": style})
-    return plistlib.dumps({
-        "name": "Bruma " + p["appearance"].title(),
-        "settings": settings,
-    }).decode()
+    return tm_theme(
+        variant_title(variant),
+        variant,
+        extra_base={
+            "lineHighlight": mix(bg, roles["border"], 0.22),
+            "gutterForeground": roles["muted"],
+            "invisibles": roles["border"],
+        },
+        scope_rules=BAT_SCOPES,
+    )
 
 
-def delta_gitconfig(p, mix):
-    ui, roles = p["ui"], p["semantic"]
-    mode = p["appearance"]
+def delta_gitconfig(variant):
+    ui, roles = variant["ui"], variant["semantic"]
+    title, mode = variant_title(variant), variant["appearance"]
     bg, fg = ui["background"], ui["foreground"]
-    added = mix(bg, roles["success"], .16)
-    added_emph = mix(bg, roles["success"], .32)
-    removed = mix(bg, roles["error"], .16)
-    removed_emph = mix(bg, roles["error"], .32)
-    hunk_bg = mix(bg, roles["accent"], .12)
+    added = mix(bg, roles["success"], 0.16)
+    added_emph = mix(bg, roles["success"], 0.32)
+    removed = mix(bg, roles["error"], 0.16)
+    removed_emph = mix(bg, roles["error"], 0.32)
+    hunk_bg = mix(bg, roles["accent"], 0.12)
+    hunk_fg = ensure_contrast(roles["accent"], (bg, hunk_bg), 4.5)
     lines = [
-        f"# Bruma {mode.title()} theme for git-delta",
+        f"# {title} theme for git-delta",
         "[delta]",
         f"\t{mode} = true",
-        f'\tsyntax-theme = "Bruma {mode.title()}"',
+        f'\tsyntax-theme = "{title}"',
         f'\tminus-style = syntax "{removed}"',
         f'\tminus-emph-style = syntax "{removed_emph}"',
         f'\tminus-non-emph-style = syntax "{removed}"',
@@ -63,73 +59,81 @@ def delta_gitconfig(p, mix):
         f'\tline-numbers-minus-style = "{roles["error"]}"',
         f'\tline-numbers-plus-style = "{roles["success"]}"',
         f'\tline-numbers-zero-style = "{roles["muted"]}"',
-        f'\thunk-header-style = "{roles["accent"]}" "{hunk_bg}" bold',
+        f'\thunk-header-style = "{hunk_fg}" "{hunk_bg}" bold',
         f'\thunk-header-decoration-style = "{roles["border"]}" box',
         f'\tfile-style = "{fg}" bold',
         f'\tfile-decoration-style = "{roles["border"]}" ul',
-        f'\tblame-palette = "{bg}" "{mix(bg, roles["border"], .22)}" "{mix(bg, roles["border"], .40)}"',
+        f'\tblame-palette = "{bg}" "{mix(bg, roles["border"], 0.22)}" "{mix(bg, roles["border"], 0.40)}"',
         "",
     ]
     return "\n".join(lines)
 
 
-def fzf_shell(p, mix):
-    ui, ansi, roles = p["ui"], p["ansi"], p["semantic"]
-    mode = p["appearance"]
+def fzf_shell(variant):
+    ui, ansi, roles = variant["ui"], variant["ansi"], variant["semantic"]
+    title = variant_title(variant)
     bg, fg = ui["background"], ui["foreground"]
-    bg_plus = mix(bg, roles["border"], .35)
+    bg_plus = mix(bg, roles["border"], 0.35)
+    surfaces = (bg, bg_plus)
+
+    def text_color(color):
+        return ensure_contrast(color, surfaces, 4.5)
+
     colors = [
         f"bg:{bg}",
         f"bg+:{bg_plus}",
         f"fg:{fg}",
         f"fg+:{fg}",
         f"gutter:{bg}",
-        f"hl:{roles['accent']}",
-        f"hl+:{ansi['brightBlue']}",
-        f"info:{roles['muted']}",
-        f"prompt:{roles['accent']}",
-        f"pointer:{roles['accentAlt']}",
-        f"marker:{roles['success']}",
-        f"spinner:{roles['warning']}",
-        f"header:{roles['muted']}",
+        f"hl:{text_color(roles['accent'])}",
+        f"hl+:{text_color(ansi['brightBlue'])}",
+        f"info:{text_color(roles['muted'])}",
+        f"prompt:{text_color(roles['accent'])}",
+        f"pointer:{text_color(roles['accentAlt'])}",
+        f"marker:{text_color(roles['success'])}",
+        f"spinner:{text_color(roles['warning'])}",
+        f"header:{text_color(roles['muted'])}",
         f"border:{roles['border']}",
-        f"label:{roles['muted']}",
+        f"label:{text_color(roles['muted'])}",
         f"query:{fg}",
     ]
     return (
-        f"# Bruma {mode.title()} theme for fzf\n"
+        f"# {title} theme for fzf\n"
         f'export FZF_DEFAULT_OPTS="${{FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS }}'
         f'--color={",".join(colors)}"\n'
     )
 
 
-def tmux_conf(p, mix):
-    ui, roles = p["ui"], p["semantic"]
-    mode = p["appearance"]
+def tmux_conf(variant):
+    ui, roles = variant["ui"], variant["semantic"]
+    title = variant_title(variant)
     bg, fg = ui["background"], ui["foreground"]
-    status_bg = mix(bg, roles["border"], .22)
+    status_bg = mix(bg, roles["border"], 0.22)
+    status_muted = ensure_contrast(roles["muted"], status_bg, 4.5)
+    status_warning = ensure_contrast(roles["warning"], status_bg, 4.5)
+    status_accent = ensure_contrast(roles["accent"], status_bg, 4.5)
     return "\n".join([
-        f"# Bruma {mode.title()} theme for tmux",
+        f"# {title} theme for tmux",
         f'set -g status-style "bg={status_bg},fg={fg}"',
         f'set -g status-left-style "bg={roles["accent"]},fg={bg},bold"',
-        f'set -g status-right-style "bg={status_bg},fg={roles["muted"]}"',
-        f'set -g window-status-style "bg={status_bg},fg={roles["muted"]}"',
+        f'set -g status-right-style "bg={status_bg},fg={status_muted}"',
+        f'set -g window-status-style "bg={status_bg},fg={status_muted}"',
         f'set -g window-status-current-style "bg={bg},fg={fg},bold"',
-        f'set -g window-status-activity-style "bg={status_bg},fg={roles["warning"]}"',
+        f'set -g window-status-activity-style "bg={status_bg},fg={status_warning}"',
         f'set -g pane-border-style "fg={roles["border"]}"',
         f'set -g pane-active-border-style "fg={roles["accent"]}"',
         f'set -g message-style "bg={status_bg},fg={fg}"',
-        f'set -g message-command-style "bg={status_bg},fg={roles["accent"]}"',
+        f'set -g message-command-style "bg={status_bg},fg={status_accent}"',
         f'set -g mode-style "bg={ui["selection"]},fg={fg}"',
         f'set -g clock-mode-colour "{roles["accent"]}"',
         "",
     ])
 
 
-def starship_toml(p):
-    ui, ansi, roles = p["ui"], p["ansi"], p["semantic"]
-    mode = p["appearance"]
-    name = f"bruma_{mode}"
+def starship_toml(variant):
+    ui, ansi, roles = variant["ui"], variant["ansi"], variant["semantic"]
+    title = variant_title(variant)
+    name = variant_slug(variant).replace("-", "_")
     palette_entries = {
         "background": ui["background"],
         "foreground": ui["foreground"],
@@ -152,7 +156,7 @@ def starship_toml(p):
         "cyan": ansi["cyan"],
     }
     lines = [
-        f"# Bruma {mode.title()} palette for Starship",
+        f"# {title} palette for Starship",
         f'palette = "{name}"',
         "",
         "[character]",
@@ -189,22 +193,26 @@ def starship_toml(p):
     return "\n".join(lines) + "\n"
 
 
-def nvim_lua(p, ansi, mix):
-    ui, roles = p["ui"], p["semantic"]
-    mode = p["appearance"]
+def nvim_lua(variant):
+    ui, roles = variant["ui"], variant["semantic"]
+    ansi = ansi_list(variant)
+    title, mode = variant_title(variant), variant["appearance"]
+    slug = variant_slug(variant)
     bg, fg = ui["background"], ui["foreground"]
-    surface = mix(bg, roles["border"], .22)
-    surface_high = mix(bg, roles["border"], .40)
-    added = mix(bg, roles["success"], .16)
-    removed = mix(bg, roles["error"], .16)
-    changed = mix(bg, roles["accent"], .14)
-    changed_text = mix(bg, roles["accent"], .28)
-    search_bg = mix(bg, roles["warning"], .28)
-    inc_bg = mix(bg, roles["accent"], .35)
-    # Match Zed's subtle darker syntax shift in light mode on tinted lines.
-    def syn(color):
-        return mix(color, "#000000", .12) if mode == "light" else color
+    surface = mix(bg, roles["border"], 0.22)
+    surface_high = mix(bg, roles["border"], 0.40)
+    added = mix(bg, roles["success"], 0.16)
+    removed = mix(bg, roles["error"], 0.16)
+    changed = mix(bg, roles["accent"], 0.14)
+    changed_text = mix(bg, roles["accent"], 0.28)
+    search_bg = mix(bg, roles["warning"], 0.28)
+    inc_bg = mix(bg, roles["accent"], 0.35)
+    syntax_surfaces = (bg, surface)
 
+    def syn(color):
+        return ensure_contrast(color, syntax_surfaces, 4.5)
+
+    muted_surface = syn(roles["muted"])
     groups = {
         "Normal": {"fg": fg, "bg": bg},
         "NormalNC": {"fg": fg, "bg": bg},
@@ -226,15 +234,15 @@ def nvim_lua(p, ansi, mix):
         "CurSearch": {"bg": inc_bg, "fg": fg, "bold": True},
         "MatchParen": {"bg": surface_high, "fg": fg, "bold": True},
         "StatusLine": {"fg": fg, "bg": surface},
-        "StatusLineNC": {"fg": roles["muted"], "bg": surface},
-        "TabLine": {"fg": roles["muted"], "bg": surface},
+        "StatusLineNC": {"fg": muted_surface, "bg": surface},
+        "TabLine": {"fg": muted_surface, "bg": surface},
         "TabLineFill": {"bg": surface},
         "TabLineSel": {"fg": fg, "bg": bg, "bold": True},
         "Pmenu": {"fg": fg, "bg": surface},
         "PmenuSel": {"fg": fg, "bg": ui["selection"], "bold": True},
         "PmenuSbar": {"bg": surface},
         "PmenuThumb": {"bg": roles["muted"]},
-        "Folded": {"fg": roles["muted"], "bg": surface},
+        "Folded": {"fg": muted_surface, "bg": surface},
         "FoldColumn": {"fg": roles["muted"], "bg": bg},
         "NonText": {"fg": roles["border"]},
         "Whitespace": {"fg": roles["border"]},
@@ -318,20 +326,18 @@ def nvim_lua(p, ansi, mix):
     }
 
     def fmt(spec):
-        items = []
-        for k, v in spec.items():
-            if isinstance(v, bool):
-                items.append(f"{k} = {'true' if v else 'false'}")
-            else:
-                items.append(f'{k} = "{v}"')
+        items = [
+            f"{k} = {'true' if v else 'false'}" if isinstance(v, bool) else f'{k} = "{v}"'
+            for k, v in spec.items()
+        ]
         return "{ " + ", ".join(items) + " }"
 
     lines = [
-        f"-- Bruma {mode.title()} colorscheme for Neovim",
+        f"-- {title} colorscheme for Neovim",
         'vim.cmd("hi clear")',
         'if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end',
         f'vim.o.background = "{mode}"',
-        f'vim.g.colors_name = "bruma-{mode}"',
+        f'vim.g.colors_name = "{slug}"',
         "",
     ]
     for i, color in enumerate(ansi):

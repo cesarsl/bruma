@@ -10,13 +10,13 @@
 			<key>settings</key>
 			<dict>
 				<key>background</key>
-				<string>#F4F4F4</string>
+				<string>#f4f4f4</string>
 				<key>caret</key>
 				<string>#1d1f21</string>
 				<key>foreground</key>
 				<string>#1d1f21</string>
 				<key>selection</key>
-				<string>#868DA0</string>
+				<string>#868da0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -36,7 +36,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#83668B</string>
+				<string>#83668b</string>
 			</dict>
 		</dict>
 		<dict>
@@ -54,7 +54,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#54738E</string>
+				<string>#54738e</string>
 			</dict>
 		</dict>
 		<dict>
@@ -72,7 +72,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#517B37</string>
+				<string>#517b37</string>
 			</dict>
 		</dict>
 		<dict>
@@ -81,7 +81,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#95670F</string>
+				<string>#95670f</string>
 			</dict>
 		</dict>
 		<dict>
@@ -90,7 +90,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#B55052</string>
+				<string>#b55052</string>
 			</dict>
 		</dict>
 	</array>

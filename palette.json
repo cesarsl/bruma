@@ -1,6 +1,7 @@
 {
   "$schema": "./palette.schema.json",
   "name": "Bruma",
+  "author": "César Liedke",
   "description": "A muted, warm color scheme for terminals and editors.",
   "appearance": "dark",
   "version": "0.1.0",

@@ -212,7 +212,9 @@ vim.cmd.colorscheme("bruma-dark")
 
 Merge `starship/bruma-dark.toml` (or `bruma-light.toml`) into
 `~/.config/starship.toml`. Both define `[palettes.bruma_dark]` /
-`[palettes.bruma_light]` and set `palette` accordingly.
+`[palettes.bruma_light]`, set `palette` accordingly, and include matching
+module styles (such as `[character]`, `[directory]`, `[git_branch]` and
+`[git_status]`).
 
 ### tmux
 
@@ -259,10 +261,14 @@ starting point was OKLCH lightness inversion, with greens shifted toward
 sage. When changing a color, review both variants and the `wcag` metadata.
 [`palette.schema.json`](./palette.schema.json) provides editor validation.
 
-[`render.py`](./render.py) generates the themes, with coding agent mappings in
-[`agent_themes.py`](./agent_themes.py), CLI/editor mappings in
-[`cli_themes.py`](./cli_themes.py), and Zed mappings in
-[`zed_theme.py`](./zed_theme.py). ANSI order is
+[`bruma/render.py`](./bruma/render.py) orchestrates theme generation using
+shared color/contrast helpers in [`bruma/color.py`](./bruma/color.py) and
+[`bruma/palette.py`](./bruma/palette.py), with terminal/OpenCode mappings in
+[`bruma/terminals.py`](./bruma/terminals.py), coding agent mappings in
+[`bruma/agents.py`](./bruma/agents.py), CLI/editor mappings in
+[`bruma/cli.py`](./bruma/cli.py), Zed mappings in
+[`bruma/zed.py`](./bruma/zed.py), and shared TextMate helpers in
+[`bruma/textmate.py`](./bruma/textmate.py). ANSI order is
 explicit so reordering JSON keys is safe. OpenCode's intermediate shades
 and orange scale are interpolated from the palette. Change app-specific
 role mappings in the renderer, then run these commands with Python 3:

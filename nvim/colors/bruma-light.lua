@@ -4,108 +4,108 @@ if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
 vim.o.background = "light"
 vim.g.colors_name = "bruma-light"
 
-vim.g.terminal_color_0 = "#B5B5B5"
-vim.g.terminal_color_1 = "#B55052"
-vim.g.terminal_color_2 = "#517B37"
-vim.g.terminal_color_3 = "#95670F"
-vim.g.terminal_color_4 = "#54738E"
-vim.g.terminal_color_5 = "#83668B"
+vim.g.terminal_color_0 = "#b5b5b5"
+vim.g.terminal_color_1 = "#b55052"
+vim.g.terminal_color_2 = "#517b37"
+vim.g.terminal_color_3 = "#95670f"
+vim.g.terminal_color_4 = "#54738e"
+vim.g.terminal_color_5 = "#83668b"
 vim.g.terminal_color_6 = "#477872"
 vim.g.terminal_color_7 = "#647274"
-vim.g.terminal_color_8 = "#8C8C8C"
-vim.g.terminal_color_9 = "#8F3438"
-vim.g.terminal_color_10 = "#345D18"
-vim.g.terminal_color_11 = "#704C00"
-vim.g.terminal_color_12 = "#39566D"
-vim.g.terminal_color_13 = "#624B68"
-vim.g.terminal_color_14 = "#2C5A55"
+vim.g.terminal_color_8 = "#8c8c8c"
+vim.g.terminal_color_9 = "#8f3438"
+vim.g.terminal_color_10 = "#345d18"
+vim.g.terminal_color_11 = "#704c00"
+vim.g.terminal_color_12 = "#39566d"
+vim.g.terminal_color_13 = "#624b68"
+vim.g.terminal_color_14 = "#2c5a55"
 vim.g.terminal_color_15 = "#1d1f21"
 
 local hl = vim.api.nvim_set_hl
-hl(0, "Normal", { fg = "#1d1f21", bg = "#F4F4F4" })
-hl(0, "NormalNC", { fg = "#1d1f21", bg = "#F4F4F4" })
+hl(0, "Normal", { fg = "#1d1f21", bg = "#f4f4f4" })
+hl(0, "NormalNC", { fg = "#1d1f21", bg = "#f4f4f4" })
 hl(0, "NormalFloat", { fg = "#1d1f21", bg = "#dddddd" })
-hl(0, "FloatBorder", { fg = "#8C8C8C", bg = "#dddddd" })
+hl(0, "FloatBorder", { fg = "#8c8c8c", bg = "#dddddd" })
 hl(0, "FloatTitle", { fg = "#1d1f21", bg = "#dddddd", bold = true })
-hl(0, "Cursor", { fg = "#F4F4F4", bg = "#1d1f21" })
+hl(0, "Cursor", { fg = "#f4f4f4", bg = "#1d1f21" })
 hl(0, "CursorLine", { bg = "#dddddd" })
 hl(0, "CursorColumn", { bg = "#dddddd" })
 hl(0, "ColorColumn", { bg = "#dddddd" })
 hl(0, "LineNr", { fg = "#647274" })
 hl(0, "CursorLineNr", { fg = "#1d1f21", bold = true })
-hl(0, "SignColumn", { fg = "#647274", bg = "#F4F4F4" })
-hl(0, "VertSplit", { fg = "#8C8C8C" })
-hl(0, "WinSeparator", { fg = "#8C8C8C" })
-hl(0, "Visual", { bg = "#868DA0", fg = "#1d1f21" })
+hl(0, "SignColumn", { fg = "#647274", bg = "#f4f4f4" })
+hl(0, "VertSplit", { fg = "#8c8c8c" })
+hl(0, "WinSeparator", { fg = "#8c8c8c" })
+hl(0, "Visual", { bg = "#868da0", fg = "#1d1f21" })
 hl(0, "Search", { bg = "#d9cdb4", fg = "#1d1f21" })
 hl(0, "IncSearch", { bg = "#bcc7d0", fg = "#1d1f21", bold = true })
 hl(0, "CurSearch", { bg = "#bcc7d0", fg = "#1d1f21", bold = true })
 hl(0, "MatchParen", { bg = "#cacaca", fg = "#1d1f21", bold = true })
 hl(0, "StatusLine", { fg = "#1d1f21", bg = "#dddddd" })
-hl(0, "StatusLineNC", { fg = "#647274", bg = "#dddddd" })
-hl(0, "TabLine", { fg = "#647274", bg = "#dddddd" })
+hl(0, "StatusLineNC", { fg = "#586466", bg = "#dddddd" })
+hl(0, "TabLine", { fg = "#586466", bg = "#dddddd" })
 hl(0, "TabLineFill", { bg = "#dddddd" })
-hl(0, "TabLineSel", { fg = "#1d1f21", bg = "#F4F4F4", bold = true })
+hl(0, "TabLineSel", { fg = "#1d1f21", bg = "#f4f4f4", bold = true })
 hl(0, "Pmenu", { fg = "#1d1f21", bg = "#dddddd" })
-hl(0, "PmenuSel", { fg = "#1d1f21", bg = "#868DA0", bold = true })
+hl(0, "PmenuSel", { fg = "#1d1f21", bg = "#868da0", bold = true })
 hl(0, "PmenuSbar", { bg = "#dddddd" })
 hl(0, "PmenuThumb", { bg = "#647274" })
-hl(0, "Folded", { fg = "#647274", bg = "#dddddd" })
-hl(0, "FoldColumn", { fg = "#647274", bg = "#F4F4F4" })
-hl(0, "NonText", { fg = "#8C8C8C" })
-hl(0, "Whitespace", { fg = "#8C8C8C" })
-hl(0, "SpecialKey", { fg = "#8C8C8C" })
-hl(0, "Title", { fg = "#54738E", bold = true })
-hl(0, "Directory", { fg = "#54738E" })
-hl(0, "ErrorMsg", { fg = "#B55052", bold = true })
-hl(0, "WarningMsg", { fg = "#95670F", bold = true })
-hl(0, "MoreMsg", { fg = "#517B37" })
+hl(0, "Folded", { fg = "#586466", bg = "#dddddd" })
+hl(0, "FoldColumn", { fg = "#647274", bg = "#f4f4f4" })
+hl(0, "NonText", { fg = "#8c8c8c" })
+hl(0, "Whitespace", { fg = "#8c8c8c" })
+hl(0, "SpecialKey", { fg = "#8c8c8c" })
+hl(0, "Title", { fg = "#54738e", bold = true })
+hl(0, "Directory", { fg = "#54738e" })
+hl(0, "ErrorMsg", { fg = "#b55052", bold = true })
+hl(0, "WarningMsg", { fg = "#95670f", bold = true })
+hl(0, "MoreMsg", { fg = "#517b37" })
 hl(0, "Question", { fg = "#477872" })
 hl(0, "ModeMsg", { fg = "#1d1f21", bold = true })
 hl(0, "DiffAdd", { bg = "#dae1d6" })
 hl(0, "DiffChange", { bg = "#dee2e6" })
 hl(0, "DiffDelete", { bg = "#eadada" })
 hl(0, "DiffText", { bg = "#c7d0d7" })
-hl(0, "Added", { fg = "#517B37" })
-hl(0, "Changed", { fg = "#95670F" })
-hl(0, "Removed", { fg = "#B55052" })
-hl(0, "DiagnosticError", { fg = "#B55052" })
-hl(0, "DiagnosticWarn", { fg = "#95670F" })
-hl(0, "DiagnosticInfo", { fg = "#54738E" })
+hl(0, "Added", { fg = "#517b37" })
+hl(0, "Changed", { fg = "#95670f" })
+hl(0, "Removed", { fg = "#b55052" })
+hl(0, "DiagnosticError", { fg = "#b55052" })
+hl(0, "DiagnosticWarn", { fg = "#95670f" })
+hl(0, "DiagnosticInfo", { fg = "#54738e" })
 hl(0, "DiagnosticHint", { fg = "#477872" })
-hl(0, "DiagnosticUnderlineError", { undercurl = true, sp = "#B55052" })
-hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#95670F" })
-hl(0, "DiagnosticUnderlineInfo", { undercurl = true, sp = "#54738E" })
+hl(0, "DiagnosticUnderlineError", { undercurl = true, sp = "#b55052" })
+hl(0, "DiagnosticUnderlineWarn", { undercurl = true, sp = "#95670f" })
+hl(0, "DiagnosticUnderlineInfo", { undercurl = true, sp = "#54738e" })
 hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#477872" })
 hl(0, "Comment", { fg = "#586466", italic = true })
-hl(0, "Constant", { fg = "#835b0d" })
-hl(0, "String", { fg = "#476c30" })
-hl(0, "Character", { fg = "#476c30" })
-hl(0, "Number", { fg = "#835b0d" })
-hl(0, "Boolean", { fg = "#735a7a" })
-hl(0, "Float", { fg = "#835b0d" })
+hl(0, "Constant", { fg = "#835a0d" })
+hl(0, "String", { fg = "#476b30" })
+hl(0, "Character", { fg = "#476b30" })
+hl(0, "Number", { fg = "#835a0d" })
+hl(0, "Boolean", { fg = "#735979" })
+hl(0, "Float", { fg = "#835a0d" })
 hl(0, "Identifier", { fg = "#1d1f21" })
-hl(0, "Function", { fg = "#4a657d" })
-hl(0, "Statement", { fg = "#735a7a" })
-hl(0, "Conditional", { fg = "#735a7a" })
-hl(0, "Repeat", { fg = "#735a7a" })
-hl(0, "Label", { fg = "#735a7a" })
-hl(0, "Operator", { fg = "#3e6a64" })
-hl(0, "Keyword", { fg = "#735a7a" })
-hl(0, "Exception", { fg = "#9f4648" })
-hl(0, "PreProc", { fg = "#735a7a" })
-hl(0, "Include", { fg = "#735a7a" })
-hl(0, "Define", { fg = "#735a7a" })
-hl(0, "Macro", { fg = "#4a657d" })
-hl(0, "Type", { fg = "#3e6a64" })
-hl(0, "StorageClass", { fg = "#735a7a" })
-hl(0, "Structure", { fg = "#3e6a64" })
-hl(0, "Special", { fg = "#3e6a64" })
-hl(0, "SpecialChar", { fg = "#835b0d" })
-hl(0, "Tag", { fg = "#3e6a64" })
+hl(0, "Function", { fg = "#49647c" })
+hl(0, "Statement", { fg = "#735979" })
+hl(0, "Conditional", { fg = "#735979" })
+hl(0, "Repeat", { fg = "#735979" })
+hl(0, "Label", { fg = "#735979" })
+hl(0, "Operator", { fg = "#3e6964" })
+hl(0, "Keyword", { fg = "#735979" })
+hl(0, "Exception", { fg = "#9e4648" })
+hl(0, "PreProc", { fg = "#735979" })
+hl(0, "Include", { fg = "#735979" })
+hl(0, "Define", { fg = "#735979" })
+hl(0, "Macro", { fg = "#49647c" })
+hl(0, "Type", { fg = "#3e6964" })
+hl(0, "StorageClass", { fg = "#735979" })
+hl(0, "Structure", { fg = "#3e6964" })
+hl(0, "Special", { fg = "#3e6964" })
+hl(0, "SpecialChar", { fg = "#835a0d" })
+hl(0, "Tag", { fg = "#3e6964" })
 hl(0, "Delimiter", { fg = "#586466" })
-hl(0, "Error", { fg = "#B55052", bold = true })
-hl(0, "Todo", { fg = "#95670F", bold = true })
+hl(0, "Error", { fg = "#b55052", bold = true })
+hl(0, "Todo", { fg = "#95670f", bold = true })
 hl(0, "@comment", { link = "Comment" })
 hl(0, "@string", { link = "String" })
 hl(0, "@number", { link = "Number" })
